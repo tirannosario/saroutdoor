@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="it" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rosario Galioto | Guida Ambientale Escursionistica</title>
+    <meta name="description" content="Rosario Galioto - Guida Ambientale Escursionistica (Legge 4/2013). Scopri le prossime escursioni con Fiato Corto e tutti i miei canali social.">
+    
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        forest: {
+                            50: '#f3f6f4',
+                            100: '#e3ebe5',
+                            200: '#c7d7cc',
+                            300: '#9fb9a8',
+                            400: '#72967f',
+                            500: '#507860',
+                            600: '#3d5f4b',
+                            700: '#314c3d',
+                            800: '#293e32',
+                            900: '#22332a',
+                            950: '#121d17',
+                        },
+                        stone: {
+                            50: '#fafaf9',
+                            100: '#f5f4f0',
+                            200: '#e8e6df',
+                            800: '#292824',
+                            900: '#1c1b18',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Sfondo con curve di livello topografiche sottili */
+        .topo-bg {
+            background-color: #f5f4f0;
+            background-image: url("data:image/svg+xml,%3Csvg width='400' height='400' viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 100 C 80 80, 120 150, 200 130 C 280 110, 320 40, 400 70 M0 200 C 90 230, 140 160, 230 190 C 310 220, 350 280, 400 250 M0 320 C 70 290, 150 360, 240 330 C 320 300, 360 350, 400 340 M120 0 C 100 90, 170 140, 140 230 C 110 310, 180 360, 150 400 M280 0 C 310 80, 240 160, 270 240 C 300 320, 230 370, 260 400' fill='none' stroke='%23507860' stroke-width='1.2' stroke-opacity='0.09'/%3E%3C/svg%3E");
+        }
+        .dark .topo-bg {
+            background-color: #121d17;
+            background-image: url("data:image/svg+xml,%3Csvg width='400' height='400' viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 100 C 80 80, 120 150, 200 130 C 280 110, 320 40, 400 70 M0 200 C 90 230, 140 160, 230 190 C 310 220, 350 280, 400 250 M0 320 C 70 290, 150 360, 240 330 C 320 300, 360 350, 400 340 M120 0 C 100 90, 170 140, 140 230 C 110 310, 180 360, 150 400 M280 0 C 310 80, 240 160, 270 240 C 300 320, 230 370, 260 400' fill='none' stroke='%239fb9a8' stroke-width='1.2' stroke-opacity='0.07'/%3E%3C/svg%3E");
+        }
+    </style>
+</head>
+<body class="topo-bg text-stone-800 dark:text-stone-100 antialiased min-h-screen flex flex-col justify-between transition-colors duration-300 selection:bg-forest-600 selection:text-white">
+
+    <!-- Barra superiore discreta con pulsante Tema e Condivisione -->
+    <header class="w-full max-w-xl mx-auto px-4 pt-5 flex justify-between items-center">
+        <!-- Pulsante Copia Link (utile su mobile/social) -->
+        <button id="shareBtn" onclick="copyPageLink()" aria-label="Copia link pagina" class="p-2.5 rounded-full bg-white/80 dark:bg-forest-900/80 backdrop-blur-md border border-stone-200/80 dark:border-forest-800 text-forest-800 dark:text-forest-200 shadow-sm hover:scale-105 active:scale-95 transition-all flex items-center gap-1.5 text-xs font-medium">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/>
+            </svg>
+            <span id="shareLabel">Condividi</span>
+        </button>
+
+        <!-- Toggle Tema Chiaro / Scuro -->
+        <button id="themeToggle" onclick="toggleTheme()" aria-label="Cambia tema" class="p-2.5 rounded-full bg-white/80 dark:bg-forest-900/80 backdrop-blur-md border border-stone-200/80 dark:border-forest-800 text-forest-800 dark:text-forest-200 shadow-sm hover:scale-105 active:scale-95 transition-all">
+            <!-- Icona Sole (visibile in dark mode) -->
+            <svg class="w-4 h-4 hidden dark:block text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+            </svg>
+            <!-- Icona Luna (visibile in light mode) -->
+            <svg class="w-4 h-4 block dark:hidden text-forest-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+            </svg>
+        </button>
+    </header>
+
+    <!-- Contenuto Principale -->
+    <main class="w-full max-w-xl mx-auto px-4 pt-4 pb-12 flex-1 flex flex-col items-center">
+        
+        <!-- Sezione Profilo -->
+        <section class="w-full flex flex-col items-center text-center mb-8">
+            <!-- Foto Profilo Circolare con cornice outdoor -->
+            <div class="relative mb-4 group">
+                <div class="absolute -inset-1 rounded-full bg-gradient-to-tr from-forest-700 via-forest-500 to-amber-600/70 opacity-80 blur-sm group-hover:opacity-100 transition duration-300"></div>
+                <div class="relative w-32 h-32 sm:w-36 sm:h-36 rounded-full p-1 bg-stone-50 dark:bg-forest-950 shadow-lg">
+                    <!-- Assicurati che me.jpg sia nella stessa cartella di index.html su GitHub -->
+                    <img 
+                        src="me.jpg" 
+                        alt="Rosario Galioto - Guida Ambientale Escursionistica" 
+                        onerror="this.onerror=null; this.src='https://placehold.co/400x400/314c3d/f5f4f0?text=Rosario+Galioto';"
+                        class="w-full h-full object-cover object-center rounded-full"
+                    >
+                </div>
+                <!-- Piccolo badge bussola/montagna -->
+                <div class="absolute bottom-1 right-1 bg-forest-700 text-white p-1.5 rounded-full border-2 border-stone-50 dark:border-forest-950 shadow-md" title="Guida Ambientale Escursionistica">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 20l5.5-9.5L13 17l3.5-5.5L21 20H3z"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Nome e Qualifica -->
+            <h1 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-forest-950 dark:text-stone-50">
+                Rosario Galioto
+            </h1>
+            
+            <div class="mt-2 inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-forest-100/90 dark:bg-forest-900/90 border border-forest-200 dark:border-forest-700/70 text-forest-800 dark:text-forest-200 text-xs sm:text-sm font-semibold tracking-wide">
+                <span>Guida Ambientale Escursionistica</span>
+                <span class="text-forest-400">•</span>
+                <span>Legge 4/2013</span>
+            </div>
+
+            <!-- Breve Bio (Lorem Ipsum come richiesto) -->
+            <p class="mt-4 max-w-md text-sm sm:text-base leading-relaxed text-stone-600 dark:text-stone-300">
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.
+            </p>
+        </section>
+
+        <!-- Lista Card Social & Link (Stile Linktree) -->
+        <section class="w-full space-y-3.5" aria-label="Collegamenti e Social">
+
+            <!-- 1. Card Principale in Evidenza: Fiato Corto -->
+            <a href="https://www.fiatocortoadventures.com/" target="_blank" rel="noopener noreferrer" 
+               class="group relative flex items-center justify-between w-full p-4 rounded-2xl bg-forest-700 hover:bg-forest-800 dark:bg-forest-600 dark:hover:bg-forest-500 text-white shadow-md hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200">
+                <div class="flex items-center gap-3.5">
+                    <div class="w-12 h-12 rounded-xl bg-white p-1.5 flex items-center justify-center shrink-0 shadow-sm">
+                        <img 
+                            src="logo_fiato_corto.png" 
+                            alt="Logo Fiato Corto Adventures" 
+                            onerror="this.onerror=null; this.src='https://placehold.co/72x72/ffffff/22332a?text=FC';"
+                            class="w-9 h-9 object-contain"
+                        >
+                    </div>
+                    <div class="text-left">
+                        <div class="font-display font-bold text-base leading-snug">Fiato Corto: Prossime Escursioni</div>
+                        <div class="text-xs text-forest-100">Scopri i prossimi trekking in programma su fiatocortoadventures.com</div>
+                    </div>
+                </div>
+                <svg class="w-5 h-5 text-forest-200 group-hover:translate-x-1 transition-transform shrink-0 ml-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                </svg>
+            </a>
+
+            <!-- 2. Card Instagram -->
+            <a href="https://www.instagram.com/sarridogram/" target="_blank" rel="noopener noreferrer" 
+               class="group flex items-center justify-between w-full p-3.5 rounded-2xl bg-white/90 dark:bg-forest-900/75 backdrop-blur-sm border border-stone-200/90 dark:border-forest-800 hover:border-forest-400 dark:hover:border-forest-600 shadow-sm hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200">
+                <div class="flex items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-amber-500 via-pink-500 to-purple-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
+                            <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/>
+                            <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
+                        </svg>
+                    </div>
+                    <div class="text-left">
+                        <div class="font-display font-bold text-stone-900 dark:text-stone-100 text-sm sm:text-base">Instagram</div>
+                        <div class="text-xs text-stone-500 dark:text-stone-400">@sarridogram</div>
+                    </div>
+                </div>
+                <svg class="w-5 h-5 text-stone-400 group-hover:text-forest-600 dark:group-hover:text-forest-300 group-hover:translate-x-1 transition-all" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                </svg>
+            </a>
+
+            <!-- 3. Card YouTube -->
+            <a href="https://www.youtube.com/@tirannosario" target="_blank" rel="noopener noreferrer" 
+               class="group flex items-center justify-between w-full p-3.5 rounded-2xl bg-white/90 dark:bg-forest-900/75 backdrop-blur-sm border border-stone-200/90 dark:border-forest-800 hover:border-forest-400 dark:hover:border-forest-600 shadow-sm hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200">
+                <div class="flex items-center gap-3.5">
+                    <div class="w-11 h-11 rounded-xl bg-red-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                        </svg>
+                    </div>
+                    <div class="text-left">
+                        <div class="font-display font-bold text-stone-900 dark:text-stone-100 text-sm sm:text-base">YouTube</div>
+                        <div class="text-xs text-stone-500 dark:text-stone-400">@tirannosario</div>
+                    </div>
+                </div>
+                <svg class="w-5 h-5 text-stone-400 group-hover:text-forest-600 dark:group-hover:text-forest-300 group-hover:translate-x-1 transition-all" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                </svg>
+            </a>
+
+            <!-- Griglia a 2 colonne per Contatti Diretti (4. WhatsApp & 5. Email) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
+                <!-- 4. WhatsApp -->
+                <a href="https://wa.me/393343882212" target="_blank" rel="noopener noreferrer" 
+                   class="group flex items-center justify-between p-3.5 rounded-2xl bg-white/90 dark:bg-forest-900/75 backdrop-blur-sm border border-stone-200/90 dark:border-forest-800 hover:border-emerald-500 shadow-sm hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                            </svg>
+                        </div>
+                        <div class="text-left">
+                            <div class="font-display font-bold text-stone-900 dark:text-stone-100 text-sm">WhatsApp</div>
+                            <div class="text-[11px] text-stone-500 dark:text-stone-400">+39 334 388 2212</div>
+                        </div>
+                    </div>
+                    <svg class="w-4 h-4 text-stone-400 group-hover:text-emerald-600 group-hover:translate-x-0.5 transition-all" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                    </svg>
+                </a>
+
+                <!-- 5. Email -->
+                <a href="mailto:glt.rosario@gmail.com" 
+                   class="group flex items-center justify-between p-3.5 rounded-2xl bg-white/90 dark:bg-forest-900/75 backdrop-blur-sm border border-stone-200/90 dark:border-forest-800 hover:border-amber-600 shadow-sm hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-10 h-10 rounded-xl bg-amber-700 text-white flex items-center justify-center shrink-0">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                            </svg>
+                        </div>
+                        <div class="text-left min-w-0">
+                            <div class="font-display font-bold text-stone-900 dark:text-stone-100 text-sm">Email</div>
+                            <div class="text-[11px] text-stone-500 dark:text-stone-400 truncate">glt.rosario@gmail.com</div>
+                        </div>
+                    </div>
+                    <svg class="w-4 h-4 text-stone-400 group-hover:text-amber-700 group-hover:translate-x-0.5 transition-all shrink-0 ml-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                    </svg>
+                </a>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- Footer con note legali GAE (Legge 4/2013) senza P.IVA -->
+    <footer class="w-full max-w-xl mx-auto px-4 py-6 text-center border-t border-stone-200/70 dark:border-forest-900">
+        <p class="text-xs font-medium text-stone-600 dark:text-stone-400">
+            &copy; <span id="year"></span> Rosario Galioto — Guida Ambientale Escursionistica
+        </p>
+        <p class="mt-1 text-[11px] text-stone-500 dark:text-stone-500">
+            Professione esercitata ai sensi della Legge 14 gennaio 2013, n. 4
+        </p>
+    </footer>
+
+    <!-- Notifica Toast per copia link -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 px-4 py-2 rounded-full bg-forest-900 dark:bg-stone-100 text-white dark:text-forest-950 text-xs font-semibold shadow-lg opacity-0 pointer-events-none transition-opacity duration-300">
+        Link copiato negli appunti!
+    </div>
+
+    <script>
+        // Anno corrente dinamico nel footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Gestione Tema Chiaro / Scuro con salvataggio in localStorage
+        const htmlEl = document.documentElement;
+        if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            htmlEl.classList.add('dark');
+        }
+
+        function toggleTheme() {
+            htmlEl.classList.toggle('dark');
+            localStorage.setItem('theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+        }
+
+        // Copia URL pagina negli appunti (compatibile con tutti i browser e iFrame)
+        function copyPageLink() {
+            const tempInput = document.createElement('input');
+            tempInput.value = window.location.href;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            const toast = document.getElementById('toast');
+            toast.classList.remove('opacity-0');
+            setTimeout(() => {
+                toast.classList.add('opacity-0');
+            }, 2200);
+        }
+    </script>
+</body>
+</html>
