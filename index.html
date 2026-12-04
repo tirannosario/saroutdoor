@@ -49,18 +49,65 @@
         }
     </script>
     <style>
-        /* Sfondo con curve di livello topografiche sottili */
-        .topo-bg {
-            background-color: #f5f4f0;
-            background-image: url("data:image/svg+xml,%3Csvg width='400' height='400' viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 100 C 80 80, 120 150, 200 130 C 280 110, 320 40, 400 70 M0 200 C 90 230, 140 160, 230 190 C 310 220, 350 280, 400 250 M0 320 C 70 290, 150 360, 240 330 C 320 300, 360 350, 400 340 M120 0 C 100 90, 170 140, 140 230 C 110 310, 180 360, 150 400 M280 0 C 310 80, 240 160, 270 240 C 300 320, 230 370, 260 400' fill='none' stroke='%23507860' stroke-width='1.2' stroke-opacity='0.09'/%3E%3C/svg%3E");
+        /* Variabili cromatiche topografiche per modalità Chiaro / Scuro */
+        :root {
+            --topo-bg: #f5f4f0;
+            --topo-stroke-main: #3d5f4b;
+            --topo-stroke-sub: #507860;
+            --topo-trail: #8c4a27;
+            --topo-vignette: rgba(245, 244, 240, 0.78);
+            --topo-opacity-index: 0.22;
+            --topo-opacity-mid: 0.13;
+            --topo-opacity-aux: 0.11;
         }
-        .dark .topo-bg {
-            background-color: #121d17;
-            background-image: url("data:image/svg+xml,%3Csvg width='400' height='400' viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 100 C 80 80, 120 150, 200 130 C 280 110, 320 40, 400 70 M0 200 C 90 230, 140 160, 230 190 C 310 220, 350 280, 400 250 M0 320 C 70 290, 150 360, 240 330 C 320 300, 360 350, 400 340 M120 0 C 100 90, 170 140, 140 230 C 110 310, 180 360, 150 400 M280 0 C 310 80, 240 160, 270 240 C 300 320, 230 370, 260 400' fill='none' stroke='%239fb9a8' stroke-width='1.2' stroke-opacity='0.07'/%3E%3C/svg%3E");
+        .dark {
+            --topo-bg: #121d17;
+            --topo-stroke-main: #9fb9a8;
+            --topo-stroke-sub: #72967f;
+            --topo-trail: #d49a6a;
+            --topo-vignette: rgba(18, 29, 23, 0.76);
+            --topo-opacity-index: 0.18;
+            --topo-opacity-mid: 0.10;
+            --topo-opacity-aux: 0.08;
+        }
+
+        body.topo-bg {
+            background-color: var(--topo-bg);
+        }
+
+        /* Livello fisso con carta topografica IGM 1:25.000 + vignettatura */
+        #topo-backdrop {
+            position: fixed;
+            inset: -4%;
+            width: 108%;
+            height: 108%;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+            will-change: transform;
+            transition: transform 0.12s ease-out;
+        }
+
+        #topo-vignette {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: -1;
+            background: radial-gradient(
+                ellipse 78% 68% at 50% 42%,
+                transparent 32%,
+                var(--topo-vignette) 100%
+            );
         }
     </style>
 </head>
 <body class="topo-bg text-stone-800 dark:text-stone-100 antialiased min-h-screen flex flex-col justify-between transition-colors duration-300 selection:bg-forest-600 selection:text-white">
+
+    <!-- Sfondo Vettoriale Topografico IGM (Massiccio Principale + Sella + Cima Secondaria) -->
+    <div id="topo-backdrop" aria-hidden="true">
+        <svg id="igm-topo-svg" class="w-full h-full" viewBox="0 0 1440 1200" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"></svg>
+    </div>
+    <div id="topo-vignette" aria-hidden="true"></div>
 
     <!-- Barra superiore discreta con pulsante Tema e Condivisione -->
     <header class="w-full max-w-xl mx-auto px-4 pt-5 flex justify-between items-center">
@@ -94,11 +141,11 @@
             <div class="relative mb-4 group">
                 <div class="absolute -inset-1 rounded-full bg-gradient-to-tr from-forest-700 via-forest-500 to-amber-600/70 opacity-80 blur-sm group-hover:opacity-100 transition duration-300"></div>
                 <div class="relative w-32 h-32 sm:w-36 sm:h-36 rounded-full p-1 bg-stone-50 dark:bg-forest-950 shadow-lg">
-                    <!-- Assicurati che me.png sia nella stessa cartella di index.html su GitHub -->
+                    <!-- Assicurati che me.png o me.jpg siano nella stessa cartella di index.html su GitHub -->
                     <img 
                         src="me.png" 
                         alt="Rosario Galioto - Guida Ambientale Escursionistica" 
-                        onerror="this.onerror=null; this.src='https://placehold.co/400x400/314c3d/f5f4f0?text=Rosario+Galioto';"
+                        onerror="if(this.src.endsWith('me.png')){this.src='me.jpg';}else{this.onerror=null;this.src='https://placehold.co/400x400/314c3d/f5f4f0?text=Rosario+Galioto';}"
                         class="w-full h-full object-cover object-center rounded-full"
                     >
                 </div>
@@ -121,9 +168,9 @@
                 <span>Socio LAGAP n.1143</span>
             </div>
 
-            <!-- Breve Bio (Lorem Ipsum come richiesto) -->
+            <!-- Breve Bio -->
             <p class="mt-4 max-w-md text-sm sm:text-base leading-relaxed text-stone-600 dark:text-stone-300">
-                Ciao! Sono Saro e ti accompagno sui sentieri della Sicilia, tra natura, tutela ambientale e storie della cultura locale. Ci vediamo alla prossima uscita!"
+                Ciao! Sono Saro e ti accompagno sui sentieri della Sicilia, tra natura, tutela ambientale e storie della cultura locale. Ci vediamo alla prossima uscita!
             </p>
         </section>
 
@@ -236,7 +283,7 @@
         </section>
     </main>
 
-    <!-- Footer con note legali GAE (Legge 4/2013) -->
+    <!-- Footer con note legali GAE (Legge 4/2013) senza P.IVA -->
     <footer class="w-full max-w-xl mx-auto px-4 py-6 text-center border-t border-stone-200/70 dark:border-forest-900">
         <p class="text-xs font-medium text-stone-600 dark:text-stone-400">
             &copy; <span id="year"></span> Rosario Galioto — Guida Ambientale Escursionistica
@@ -281,6 +328,295 @@
                 toast.classList.add('opacity-0');
             }, 2200);
         }
+
+        // =========================================================================
+        // GENERATORE CARTOGRAFICO IGM 1:25.000 (ISOIPSE MORFOLOGICHE REALISTICHE)
+        // Calcola un campo altimetrico continuo z(x, y) con due massicci asimmetrici,
+        // crinali dorsali, valloni/impluvi a V e sella di valico, estraendo le curve
+        // di livello tramite algoritmo Marching Squares con interpolazione lineare.
+        // =========================================================================
+        (function renderIGMTopography() {
+            const svg = document.getElementById('igm-topo-svg');
+            if (!svg) return;
+
+            const W = 1440;
+            const H = 1200;
+            const STEP = 10; // Passo griglia (144 x 120 celle) per curve morbide e veloci
+            const cols = Math.floor(W / STEP) + 1;
+            const rows = Math.floor(H / STEP) + 1;
+
+            // Modello digitale di elevazione (DEM sintetico delle montagne siciliane)
+            function elevation(x, y) {
+                // 1. Massiccio Principale (quadrante Nord-Ovest, quota max ~1980m)
+                const dx1 = (x - 360) / 340;
+                const dy1 = (y - 310) / 285;
+                // Rotazione asse crinale principalen (NW -> SE)
+                const u1 = dx1 * 0.84 + dy1 * 0.54;
+                const v1 = -dx1 * 0.54 + dy1 * 0.84;
+                const r1 = Math.sqrt(u1 * u1 * 0.72 + v1 * v1 * 1.28);
+                let h1 = 1120 * Math.exp(-r1 * r1 * 1.35);
+
+                // Speroni rocciosi e impluvi/valloni a V sul massiccio principale
+                const ang1 = Math.atan2(v1, u1);
+                const ridges1 =
+                    0.13 * Math.cos(3 * ang1 - 0.5) +
+                    0.08 * Math.sin(5 * ang1 + 1.1) -
+                    0.09 * Math.pow(Math.abs(Math.sin(2.5 * ang1 + 0.35)), 0.65); // incisioni a V degli impluvi
+                h1 *= (1 + ridges1 * Math.min(1.4, r1 * 1.45));
+
+                // 2. Massiccio Secondario (quadrante Sud-Est, quota ~1640m)
+                const dx2 = (x - 1090) / 320;
+                const dy2 = (y - 840) / 290;
+                const u2 = dx2 * 0.78 - dy2 * 0.62;
+                const v2 = dx2 * 0.62 + dy2 * 0.78;
+                const r2 = Math.sqrt(u2 * u2 * 0.82 + v2 * v2 * 1.18);
+                let h2 = 860 * Math.exp(-r2 * r2 * 1.4);
+                const ang2 = Math.atan2(v2, u2);
+                const ridges2 =
+                    0.11 * Math.sin(3 * ang2 + 0.8) -
+                    0.08 * Math.pow(Math.abs(Math.cos(2 * ang2 - 0.4)), 0.7);
+                h2 *= (1 + ridges2 * Math.min(1.3, r2 * 1.4));
+
+                // 3. Sella / Dorsale di collegamento tra le due vette (Portella / Valico)
+                const sx = (x - 725) / 360;
+                const sy = (y - 575) / 220;
+                const su = sx * 0.81 + sy * 0.58;
+                const sv = -sx * 0.58 + sy * 0.81;
+                const saddle = 310 * Math.exp(-(su * su * 0.9 + sv * sv * 3.2));
+
+                // 4. Contrafforti laterali (Nord-Est e Sud-Ovest) per riempire armoniosamente la tavola
+                const r3 = Math.hypot((x - 1260) / 280, (y - 190) / 250);
+                const h3 = 440 * Math.exp(-r3 * r3 * 1.5);
+
+                const r4 = Math.hypot((x - 180) / 270, (y - 980) / 260);
+                const h4 = 410 * Math.exp(-r4 * r4 * 1.5);
+
+                // Micro-ondulazione naturale del terreno carsico/vulcanico
+                const micro = 12 * Math.sin(x * 0.014 + y * 0.009) * Math.cos(y * 0.015 - x * 0.008);
+
+                return 720 + h1 + h2 + saddle + h3 + h4 + micro;
+            }
+
+            // Campionamento griglia altimetrica
+            const grid = new Float32Array(cols * rows);
+            let minZ = Infinity;
+            let maxZ = -Infinity;
+            for (let j = 0; j < rows; j++) {
+                const y = j * STEP;
+                for (let i = 0; i < cols; i++) {
+                    const z = elevation(i * STEP, y);
+                    grid[j * cols + i] = z;
+                    if (z < minZ) minZ = z;
+                    if (z > maxZ) maxZ = z;
+                }
+            }
+
+            // Estrazione segmenti isoipsa con Marching Squares
+            function traceLevel(level) {
+                const segments = [];
+                for (let j = 0; j < rows - 1; j++) {
+                    const y0 = j * STEP;
+                    const y1 = y0 + STEP;
+                    for (let i = 0; i < cols - 1; i++) {
+                        const x0 = i * STEP;
+                        const x1 = x0 + STEP;
+
+                        const z00 = grid[j * cols + i];
+                        const z10 = grid[j * cols + i + 1];
+                        const z11 = grid[(j + 1) * cols + i + 1];
+                        const z01 = grid[(j + 1) * cols + i];
+
+                        let idx = 0;
+                        if (z00 >= level) idx |= 1;
+                        if (z10 >= level) idx |= 2;
+                        if (z11 >= level) idx |= 4;
+                        if (z01 >= level) idx |= 8;
+
+                        if (idx === 0 || idx === 15) continue;
+
+                        const interp = (za, zb, a, b) => {
+                            const d = zb - za;
+                            return Math.abs(d) < 1e-6 ? a : a + ((level - za) / d) * (b - a);
+                        };
+
+                        const top = [interp(z00, z10, x0, x1), y0];
+                        const right = [x1, interp(z10, z11, y0, y1)];
+                        const bottom = [interp(z01, z11, x0, x1), y1];
+                        const left = [x0, interp(z00, z01, y0, y1)];
+
+                        switch (idx) {
+                            case 1: case 14: segments.push([left, top]); break;
+                            case 2: case 13: segments.push([top, right]); break;
+                            case 3: case 12: segments.push([left, right]); break;
+                            case 4: case 11: segments.push([right, bottom]); break;
+                            case 5: segments.push([left, top], [right, bottom]); break;
+                            case 6: case 9: segments.push([top, bottom]); break;
+                            case 7: case 8: segments.push([left, bottom]); break;
+                            case 10: segments.push([top, right], [left, bottom]); break;
+                        }
+                    }
+                }
+
+                // Concatena i segmenti adiacenti in polilinee continue per un rendering SVG nitido e leggero
+                const key = (pt) => `${Math.round(pt[0] * 10)},${Math.round(pt[1] * 10)}`;
+                const adj = new Map();
+                segments.forEach((seg, sIdx) => {
+                    const k0 = key(seg[0]);
+                    const k1 = key(seg[1]);
+                    if (!adj.has(k0)) adj.set(k0, []);
+                    if (!adj.has(k1)) adj.set(k1, []);
+                    adj.get(k0).push({ sIdx, end: 0 });
+                    adj.get(k1).push({ sIdx, end: 1 });
+                });
+
+                const used = new Uint8Array(segments.length);
+                let pathData = '';
+
+                for (let s = 0; s < segments.length; s++) {
+                    if (used[s]) continue;
+                    used[s] = 1;
+                    const chain = [segments[s][0], segments[s][1]];
+
+                    // Estendi in avanti
+                    let extended = true;
+                    while (extended) {
+                        extended = false;
+                        const tail = chain[chain.length - 1];
+                        const list = adj.get(key(tail)) || [];
+                        for (const item of list) {
+                            if (!used[item.sIdx]) {
+                                used[item.sIdx] = 1;
+                                const nextPt = item.end === 0 ? segments[item.sIdx][1] : segments[item.sIdx][0];
+                                chain.push(nextPt);
+                                extended = true;
+                                break;
+                            }
+                        }
+                    }
+
+                    // Estendi all'indietro
+                    extended = true;
+                    while (extended) {
+                        extended = false;
+                        const head = chain[0];
+                        const list = adj.get(key(head)) || [];
+                        for (const item of list) {
+                            if (!used[item.sIdx]) {
+                                used[item.sIdx] = 1;
+                                const prevPt = item.end === 0 ? segments[item.sIdx][1] : segments[item.sIdx][0];
+                                chain.unshift(prevPt);
+                                extended = true;
+                                break;
+                            }
+                        }
+                    }
+
+                    if (chain.length > 2) {
+                        pathData += `M${chain[0][0].toFixed(1)} ${chain[0][1].toFixed(1)}`;
+                        for (let k = 1; k < chain.length; k++) {
+                            pathData += `L${chain[k][0].toFixed(1)} ${chain[k][1].toFixed(1)}`;
+                        }
+                    }
+                }
+                return pathData;
+            }
+
+            // Equidistanza standard IGM 1:25.000 = 25m (direttrici ogni 125m = ogni 5 isoipse)
+            const INTERVAL = 25;
+            const startLevel = Math.ceil(minZ / INTERVAL) * INTERVAL;
+            let indexPaths = '';
+            let midPaths = '';
+
+            for (let z = startLevel; z <= maxZ; z += INTERVAL) {
+                const d = traceLevel(z);
+                if (!d) continue;
+                if (z % 125 === 0) {
+                    indexPaths += d;
+                } else {
+                    midPaths += d;
+                }
+            }
+
+            // Isoipse ausiliarie (equidistanza 12.5m) nella zona della sella/valico centrale
+            const auxLevels = [1037.5, 1062.5, 1087.5];
+            let auxPaths = '';
+            auxLevels.forEach((z) => {
+                auxPaths += traceLevel(z);
+            });
+
+            // Reticolo chilometrico UTM discreto (+ agli incroci)
+            let utmCrosses = '';
+            for (let gx = 240; gx <= 1200; gx += 320) {
+                for (let gy = 200; gy <= 1000; gy += 320) {
+                    utmCrosses += `M${gx - 6} ${gy}H${gx + 6}M${gx} ${gy - 6}V${gy + 6}`;
+                }
+            }
+
+            // Costruzione layer SVG cartografici
+            svg.innerHTML = `
+                <defs>
+                    <clipPath id="saddle-clip">
+                        <rect x="520" y="380" width="420" height="400" rx="180" />
+                    </clipPath>
+                </defs>
+
+                <!-- 1. Reticolo UTM appena accennato -->
+                <path d="${utmCrosses}" fill="none" stroke="var(--topo-stroke-sub)" stroke-width="0.9" stroke-opacity="0.18" />
+
+                <!-- 2. Linee di impluvio / ruscellamento stagionale (valloni a V) -->
+                <g fill="none" stroke="var(--topo-stroke-sub)" stroke-width="0.85" stroke-dasharray="2 5" stroke-opacity="0.22">
+                    <path d="M 325 340 Q 250 430, 165 535 T 35 710" />
+                    <path d="M 415 355 Q 485 450, 565 530 T 680 650" />
+                    <path d="M 1045 815 Q 960 735, 885 665 T 765 585" />
+                </g>
+
+                <!-- 3. Isoipse ausiliarie tratteggiate nella sella -->
+                <path d="${auxPaths}" clip-path="url(#saddle-clip)" fill="none" stroke="var(--topo-stroke-sub)" stroke-width="0.7" stroke-dasharray="5 4" style="opacity: var(--topo-opacity-aux);" />
+
+                <!-- 4. Isoipse intermedie (ogni 25 m) -->
+                <path d="${midPaths}" fill="none" stroke="var(--topo-stroke-sub)" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round" style="opacity: var(--topo-opacity-mid);" />
+
+                <!-- 5. Curve direttrici (ogni 125 m - 5ª isoipsa) -->
+                <path d="${indexPaths}" fill="none" stroke="var(--topo-stroke-main)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="opacity: var(--topo-opacity-index);" />
+
+                <!-- 6. Traccia di sentiero CAI che risale la sella fino alla vetta principale -->
+                <path d="M 960 990 C 895 890, 825 760, 745 620 C 675 500, 540 420, 368 314"
+                      fill="none" stroke="var(--topo-trail)" stroke-width="1.25" stroke-dasharray="6 5" stroke-linecap="round" stroke-opacity="0.26" />
+
+                <!-- 7. Punto Trigonometrico IGM e Quota di Vetta Principale -->
+                <g transform="translate(360, 310)" style="opacity: 0.34;">
+                    <polygon points="0,-7 6.5,5 -6.5,5" fill="none" stroke="var(--topo-stroke-main)" stroke-width="1.3" />
+                    <circle cx="0" cy="1" r="1.2" fill="var(--topo-stroke-main)" />
+                    <text x="11" y="4" font-family="Inter, sans-serif" font-size="10" font-weight="600" letter-spacing="0.04em" fill="var(--topo-stroke-main)">1.979 m</text>
+                </g>
+
+                <!-- 8. Quota di Valico / Portella sulla sella -->
+                <g transform="translate(732, 582)" style="opacity: 0.28;">
+                    <path d="M -5 -3 L -2 0 L -5 3 M 5 -3 L 2 0 L 5 3" fill="none" stroke="var(--topo-stroke-main)" stroke-width="1.1" />
+                    <text x="9" y="3" font-family="Inter, sans-serif" font-size="9" font-style="italic" fill="var(--topo-stroke-main)">P.lla 1.345</text>
+                </g>
+
+                <!-- 9. Punto Quotato Cima Secondaria -->
+                <g transform="translate(1090, 840)" style="opacity: 0.30;">
+                    <circle cx="0" cy="0" r="2.2" fill="none" stroke="var(--topo-stroke-main)" stroke-width="1.2" />
+                    <text x="8" y="3" font-family="Inter, sans-serif" font-size="9.5" font-weight="600" fill="var(--topo-stroke-main)">1.642 m</text>
+                </g>
+            `;
+
+            // Discreto effetto parallasse allo scroll della pagina
+            const backdrop = document.getElementById('topo-backdrop');
+            let ticking = false;
+            window.addEventListener('scroll', () => {
+                if (!ticking) {
+                    window.requestAnimationFrame(() => {
+                        const offset = Math.min(window.scrollY * 0.045, 36);
+                        backdrop.style.transform = `translate3d(0, ${-offset}px, 0)`;
+                        ticking = false;
+                    });
+                    ticking = true;
+                }
+            }, { passive: true });
+        })();
     </script>
 </body>
 </html>
