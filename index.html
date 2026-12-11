@@ -4,53 +4,77 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rosario Galioto | Guida Ambientale Escursionistica</title>
-    <meta name="description" content="Rosario Galioto - Guida Ambientale Escursionistica (Legge 4/2013). Scopri le prossime escursioni con Fiato Corto e tutti i miei canali social.">
-    
-    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-    
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        display: ['Plus Jakarta Sans', 'sans-serif'],
-                    },
-                    colors: {
-                        forest: {
-                            50: '#f3f6f4',
-                            100: '#e3ebe5',
-                            200: '#c7d7cc',
-                            300: '#9fb9a8',
-                            400: '#72967f',
-                            500: '#507860',
-                            600: '#3d5f4b',
-                            700: '#314c3d',
-                            800: '#293e32',
-                            900: '#22332a',
-                            950: '#121d17',
-                        },
-                        stone: {
-                            50: '#fafaf9',
-                            100: '#f5f4f0',
-                            200: '#e8e6df',
-                            800: '#292824',
-                            900: '#1c1b18',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+    <meta name="description" content="Rosario Galioto - Guida Ambientale Escursionistica (Legge 4/2013, Socio LAGAP n.1143). Scopri le prossime escursioni con Fiato Corto e tutti i miei canali social.">
+
     <style>
-        /* Variabili cromatiche topografiche per modalità Chiaro / Scuro */
+        /* Reset e impostazioni base */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+            line-height: 1.5;
+        }
+
+        /* Palette cromatica e variabili di tema */
         :root {
+            --forest-50: #f3f6f4;
+            --forest-100: #e3ebe5;
+            --forest-200: #c7d7cc;
+            --forest-300: #9fb9a8;
+            --forest-400: #72967f;
+            --forest-500: #507860;
+            --forest-600: #3d5f4b;
+            --forest-700: #314c3d;
+            --forest-800: #293e32;
+            --forest-900: #22332a;
+            --forest-950: #121d17;
+
+            --stone-50: #fafaf9;
+            --stone-100: #f5f4f0;
+            --stone-200: #e8e6df;
+            --stone-400: #a8a29e;
+            --stone-500: #78716c;
+            --stone-600: #57534e;
+            --stone-800: #292824;
+            --stone-900: #1c1b18;
+
+            --bg-body: var(--stone-100);
+            --text-main: var(--stone-800);
+            --text-heading: var(--forest-950);
+            --text-muted: var(--stone-600);
+            --text-subtle: var(--stone-500);
+
+            --header-btn-bg: rgba(255, 255, 255, 0.82);
+            --header-btn-border: rgba(232, 230, 223, 0.85);
+            --header-btn-text: var(--forest-800);
+
+            --avatar-ring-bg: var(--stone-50);
+            --badge-bg: rgba(227, 235, 229, 0.92);
+            --badge-border: var(--forest-200);
+            --badge-text: var(--forest-800);
+
+            --primary-card-bg: var(--forest-700);
+            --primary-card-hover: var(--forest-800);
+            --primary-card-sub: var(--forest-100);
+            --primary-card-arrow: var(--forest-200);
+
+            --card-bg: rgba(255, 255, 255, 0.9);
+            --card-border: rgba(232, 230, 223, 0.9);
+            --card-hover-border: var(--forest-400);
+            --card-title: var(--stone-900);
+            --card-sub: var(--stone-500);
+
+            --footer-border: rgba(232, 230, 223, 0.75);
+            --toast-bg: var(--forest-900);
+            --toast-text: #ffffff;
+
+            /* Variabili cartografia IGM 1:25.000 */
             --topo-bg: #f5f4f0;
             --topo-stroke-main: #3d5f4b;
             --topo-stroke-sub: #507860;
@@ -60,7 +84,38 @@
             --topo-opacity-mid: 0.13;
             --topo-opacity-aux: 0.11;
         }
-        .dark {
+
+        html.dark {
+            --bg-body: var(--forest-950);
+            --text-main: var(--stone-100);
+            --text-heading: var(--stone-50);
+            --text-muted: #d6d3d1;
+            --text-subtle: #a8a29e;
+
+            --header-btn-bg: rgba(34, 51, 42, 0.82);
+            --header-btn-border: var(--forest-800);
+            --header-btn-text: var(--forest-200);
+
+            --avatar-ring-bg: var(--forest-950);
+            --badge-bg: rgba(34, 51, 42, 0.92);
+            --badge-border: rgba(61, 95, 75, 0.7);
+            --badge-text: var(--forest-200);
+
+            --primary-card-bg: var(--forest-600);
+            --primary-card-hover: var(--forest-500);
+            --primary-card-sub: var(--forest-100);
+            --primary-card-arrow: var(--forest-200);
+
+            --card-bg: rgba(34, 51, 42, 0.76);
+            --card-border: var(--forest-800);
+            --card-hover-border: var(--forest-600);
+            --card-title: var(--stone-100);
+            --card-sub: #a8a29e;
+
+            --footer-border: var(--forest-900);
+            --toast-bg: var(--stone-100);
+            --toast-text: var(--forest-950);
+
             --topo-bg: #121d17;
             --topo-stroke-main: #9fb9a8;
             --topo-stroke-sub: #72967f;
@@ -71,11 +126,24 @@
             --topo-opacity-aux: 0.08;
         }
 
-        body.topo-bg {
+        body {
             background-color: var(--topo-bg);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            transition: background-color 0.3s ease, color 0.3s ease;
         }
 
-        /* Livello fisso con carta topografica IGM 1:25.000 + vignettatura */
+        ::selection {
+            background-color: var(--forest-600);
+            color: #ffffff;
+        }
+
+        /* Sfondo topografico IGM fisso con parallasse */
         #topo-backdrop {
             position: fixed;
             inset: -4%;
@@ -86,6 +154,12 @@
             overflow: hidden;
             will-change: transform;
             transition: transform 0.12s ease-out;
+        }
+
+        #topo-canvas {
+            width: 100%;
+            height: 100%;
+            display: block;
         }
 
         #topo-vignette {
@@ -99,182 +173,646 @@
                 var(--topo-vignette) 100%
             );
         }
+
+        /* Layout contenitori */
+        .container-wrap {
+            width: 100%;
+            max-width: 36rem; /* max-w-xl */
+            margin-left: auto;
+            margin-right: auto;
+            padding-left: 1rem;
+            padding-right: 1rem;
+        }
+
+        /* Header */
+        .site-header {
+            padding-top: 1.25rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .icon-pill-btn {
+            padding: 0.625rem;
+            border-radius: 9999px;
+            background-color: var(--header-btn-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--header-btn-border);
+            color: var(--header-btn-text);
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.375rem;
+            font-family: inherit;
+            font-size: 0.75rem;
+            font-weight: 500;
+            transition: transform 0.18s ease, background-color 0.25s ease, border-color 0.25s ease;
+        }
+
+        .icon-pill-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .icon-pill-btn:active {
+            transform: scale(0.95);
+        }
+
+        .sun-icon {
+            display: none;
+            color: #fcd34d;
+        }
+        .moon-icon {
+            display: block;
+            color: var(--forest-700);
+        }
+        html.dark .sun-icon {
+            display: block;
+        }
+        html.dark .moon-icon {
+            display: none;
+        }
+
+        /* Main */
+        .main-content {
+            padding-top: 1rem;
+            padding-bottom: 3rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Sezione Profilo */
+        .profile-section {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .avatar-wrapper {
+            position: relative;
+            margin-bottom: 1rem;
+        }
+
+        .avatar-glow {
+            position: absolute;
+            inset: -0.25rem;
+            border-radius: 9999px;
+            background: linear-gradient(45deg, var(--forest-700), var(--forest-500), rgba(217, 119, 6, 0.7));
+            opacity: 0.8;
+            filter: blur(4px);
+            transition: opacity 0.3s ease;
+        }
+
+        .avatar-wrapper:hover .avatar-glow {
+            opacity: 1;
+        }
+
+        .avatar-frame {
+            position: relative;
+            width: 8rem;
+            height: 8rem;
+            border-radius: 9999px;
+            padding: 0.25rem;
+            background-color: var(--avatar-ring-bg);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.12), 0 4px 6px -4px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+        }
+
+        @media (min-width: 640px) {
+            .avatar-frame {
+                width: 9rem;
+                height: 9rem;
+            }
+        }
+
+        .avatar-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            border-radius: 9999px;
+            display: block;
+        }
+
+        .avatar-fallback {
+            width: 100%;
+            height: 100%;
+            border-radius: 9999px;
+            background: linear-gradient(135deg, var(--forest-700), var(--forest-900));
+            color: var(--stone-100);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.75rem;
+            letter-spacing: 0.04em;
+        }
+
+        .mountain-badge {
+            position: absolute;
+            bottom: 0.25rem;
+            right: 0.25rem;
+            background-color: var(--forest-700);
+            color: #ffffff;
+            padding: 0.375rem;
+            border-radius: 9999px;
+            border: 2px solid var(--avatar-ring-bg);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .profile-name {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            line-height: 1.2;
+            color: var(--text-heading);
+        }
+
+        @media (min-width: 640px) {
+            .profile-name {
+                font-size: 1.875rem;
+            }
+        }
+
+        .role-badge {
+            margin-top: 0.5rem;
+            display: inline-flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 0.375rem;
+            padding: 0.3125rem 0.875rem;
+            border-radius: 9999px;
+            background-color: var(--badge-bg);
+            border: 1px solid var(--badge-border);
+            color: var(--badge-text);
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.015em;
+        }
+
+        @media (min-width: 640px) {
+            .role-badge {
+                font-size: 0.875rem;
+            }
+        }
+
+        .role-dot {
+            color: var(--forest-400);
+        }
+
+        .bio-text {
+            margin-top: 1rem;
+            max-width: 28rem;
+            font-size: 0.875rem;
+            line-height: 1.625;
+            color: var(--text-muted);
+        }
+
+        @media (min-width: 640px) {
+            .bio-text {
+                font-size: 1rem;
+            }
+        }
+
+        /* Sezione Linktree Cards */
+        .links-section {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 0.875rem;
+        }
+
+        .link-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            text-decoration: none;
+            border-radius: 1rem;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .link-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .link-card:active {
+            transform: translateY(0);
+        }
+
+        /* Card Principale in evidenza */
+        .link-card--primary {
+            padding: 1rem;
+            background-color: var(--primary-card-bg);
+            color: #ffffff;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.08);
+        }
+
+        .link-card--primary:hover {
+            background-color: var(--primary-card-hover);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.12), 0 8px 10px -6px rgba(0, 0, 0, 0.08);
+        }
+
+        .primary-logo-box {
+            width: 3rem;
+            height: 3rem;
+            border-radius: 0.75rem;
+            background-color: #ffffff;
+            padding: 0.375rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+        }
+
+        .primary-logo-img {
+            width: 2.25rem;
+            height: 2.25rem;
+            object-fit: contain;
+            display: block;
+        }
+
+        .primary-title {
+            font-weight: 700;
+            font-size: 1rem;
+            line-height: 1.3;
+            color: #ffffff;
+        }
+
+        .primary-subtitle {
+            font-size: 0.75rem;
+            color: var(--primary-card-sub);
+            margin-top: 0.125rem;
+        }
+
+        .chevron-icon {
+            width: 1.25rem;
+            height: 1.25rem;
+            flex-shrink: 0;
+            margin-left: 0.5rem;
+            transition: transform 0.2s ease, color 0.2s ease;
+        }
+
+        .link-card:hover .chevron-icon {
+            transform: translateX(4px);
+        }
+
+        .link-card--primary .chevron-icon {
+            color: var(--primary-card-arrow);
+        }
+
+        /* Card Standard */
+        .link-card--standard {
+            padding: 0.875rem;
+            background-color: var(--card-bg);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            border: 1px solid var(--card-border);
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+        }
+
+        .link-card--standard:hover {
+            border-color: var(--card-hover-border);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        .link-card--standard .chevron-icon {
+            color: var(--stone-400);
+        }
+
+        .link-card--standard:hover .chevron-icon {
+            color: var(--forest-600);
+        }
+
+        html.dark .link-card--standard:hover .chevron-icon {
+            color: var(--forest-300);
+        }
+
+        .card-left {
+            display: flex;
+            align-items: center;
+            gap: 0.875rem;
+            min-width: 0;
+        }
+
+        .social-icon-box {
+            width: 2.75rem;
+            height: 2.75rem;
+            border-radius: 0.75rem;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+        }
+
+        .social-icon-box--ig {
+            background: linear-gradient(45deg, #f59e0b, #ec4899, #9333ea);
+        }
+
+        .social-icon-box--yt {
+            background-color: #dc2626;
+        }
+
+        .social-icon-box--wa {
+            width: 2.5rem;
+            height: 2.5rem;
+            background-color: #059669;
+        }
+
+        .social-icon-box--mail {
+            width: 2.5rem;
+            height: 2.5rem;
+            background-color: #b45309;
+        }
+
+        .card-text-wrap {
+            text-align: left;
+            min-width: 0;
+        }
+
+        .card-title {
+            font-weight: 700;
+            font-size: 0.875rem;
+            color: var(--card-title);
+            line-height: 1.35;
+        }
+
+        @media (min-width: 640px) {
+            .card-title {
+                font-size: 1rem;
+            }
+            .contact-grid .card-title {
+                font-size: 0.875rem;
+            }
+        }
+
+        .card-subtitle {
+            font-size: 0.75rem;
+            color: var(--card-sub);
+        }
+
+        /* Griglia 2 colonne per Contatti Diretti */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.875rem;
+            padding-top: 0.25rem;
+        }
+
+        @media (min-width: 640px) {
+            .contact-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        .contact-grid .card-left {
+            gap: 0.75rem;
+        }
+
+        .contact-grid .card-subtitle {
+            font-size: 0.6875rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .contact-grid .chevron-icon {
+            width: 1rem;
+            height: 1rem;
+            margin-left: 0.25rem;
+        }
+
+        .link-card--wa:hover {
+            border-color: #10b981;
+        }
+        .link-card--wa:hover .chevron-icon {
+            color: #059669;
+        }
+
+        .link-card--mail:hover {
+            border-color: #d97706;
+        }
+        .link-card--mail:hover .chevron-icon {
+            color: #b45309;
+        }
+
+        /* Footer */
+        .site-footer {
+            padding-top: 1.5rem;
+            padding-bottom: 1.5rem;
+            text-align: center;
+            border-top: 1px solid var(--footer-border);
+        }
+
+        .footer-copy {
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        .footer-law {
+            margin-top: 0.25rem;
+            font-size: 0.6875rem;
+            color: var(--text-subtle);
+        }
+
+        /* Toast notifica */
+        .toast-notice {
+            position: fixed;
+            bottom: 1.25rem;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            background-color: var(--toast-bg);
+            color: var(--toast-text);
+            font-size: 0.75rem;
+            font-weight: 600;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.15);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            z-index: 50;
+        }
+
+        .toast-notice.is-visible {
+            opacity: 1;
+        }
     </style>
 </head>
-<body class="topo-bg text-stone-800 dark:text-stone-100 antialiased min-h-screen flex flex-col justify-between transition-colors duration-300 selection:bg-forest-600 selection:text-white">
+<body>
 
-    <!-- Sfondo Vettoriale Topografico IGM (Massiccio Principale + Sella + Cima Secondaria) -->
+    <!-- Sfondo Vettoriale Topografico IGM 1:25.000 -->
     <div id="topo-backdrop" aria-hidden="true">
-        <svg id="igm-topo-svg" class="w-full h-full" viewBox="0 0 1440 1200" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"></svg>
+        <svg id="topo-canvas" viewBox="0 0 1440 1200" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"></svg>
     </div>
     <div id="topo-vignette" aria-hidden="true"></div>
 
-    <!-- Barra superiore discreta con pulsante Tema e Condivisione -->
-    <header class="w-full max-w-xl mx-auto px-4 pt-5 flex justify-between items-center">
-        <!-- Pulsante Copia Link (utile su mobile/social) -->
-        <button id="shareBtn" onclick="copyPageLink()" aria-label="Copia link pagina" class="p-2.5 rounded-full bg-white/80 dark:bg-forest-900/80 backdrop-blur-md border border-stone-200/80 dark:border-forest-800 text-forest-800 dark:text-forest-200 shadow-sm hover:scale-105 active:scale-95 transition-all flex items-center gap-1.5 text-xs font-medium">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+    <!-- Barra superiore discreta con pulsante Condivisione e Tema -->
+    <header class="container-wrap site-header">
+        <button id="shareBtn" type="button" onclick="copyPageLink()" aria-label="Copia link pagina" class="icon-pill-btn">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/>
             </svg>
             <span id="shareLabel">Condividi</span>
         </button>
 
-        <!-- Toggle Tema Chiaro / Scuro -->
-        <button id="themeToggle" onclick="toggleTheme()" aria-label="Cambia tema" class="p-2.5 rounded-full bg-white/80 dark:bg-forest-900/80 backdrop-blur-md border border-stone-200/80 dark:border-forest-800 text-forest-800 dark:text-forest-200 shadow-sm hover:scale-105 active:scale-95 transition-all">
+        <button id="themeToggle" type="button" onclick="toggleTheme()" aria-label="Cambia tema chiaro o scuro" class="icon-pill-btn">
             <!-- Icona Sole (visibile in dark mode) -->
-            <svg class="w-4 h-4 hidden dark:block text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <svg class="sun-icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
             </svg>
             <!-- Icona Luna (visibile in light mode) -->
-            <svg class="w-4 h-4 block dark:hidden text-forest-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <svg class="moon-icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
             </svg>
         </button>
     </header>
 
     <!-- Contenuto Principale -->
-    <main class="w-full max-w-xl mx-auto px-4 pt-4 pb-12 flex-1 flex flex-col items-center">
+    <main class="container-wrap main-content">
         
         <!-- Sezione Profilo -->
-        <section class="w-full flex flex-col items-center text-center mb-8">
-            <!-- Foto Profilo Circolare con cornice outdoor -->
-            <div class="relative mb-4 group">
-                <div class="absolute -inset-1 rounded-full bg-gradient-to-tr from-forest-700 via-forest-500 to-amber-600/70 opacity-80 blur-sm group-hover:opacity-100 transition duration-300"></div>
-                <div class="relative w-32 h-32 sm:w-36 sm:h-36 rounded-full p-1 bg-stone-50 dark:bg-forest-950 shadow-lg">
-                    <!-- Assicurati che me.png o me.jpg siano nella stessa cartella di index.html su GitHub -->
+        <section class="profile-section">
+            <div class="avatar-wrapper">
+                <div class="avatar-glow"></div>
+                <div class="avatar-frame">
                     <img 
                         src="me.png" 
                         alt="Rosario Galioto - Guida Ambientale Escursionistica" 
-                        onerror="if(this.src.endsWith('me.png')){this.src='me.jpg';}else{this.onerror=null;this.src='https://placehold.co/400x400/314c3d/f5f4f0?text=Rosario+Galioto';}"
-                        class="w-full h-full object-cover object-center rounded-full"
+                        onerror="handleAvatarFallback(this)"
+                        class="avatar-img"
                     >
                 </div>
-                <!-- Piccolo badge bussola/montagna -->
-                <div class="absolute bottom-1 right-1 bg-forest-700 text-white p-1.5 rounded-full border-2 border-stone-50 dark:border-forest-950 shadow-md" title="Guida Ambientale Escursionistica">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <div class="mountain-badge" title="Guida Ambientale Escursionistica">
+                    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M3 20l5.5-9.5L13 17l3.5-5.5L21 20H3z"/>
                     </svg>
                 </div>
             </div>
 
-            <!-- Nome e Qualifica -->
-            <h1 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-forest-950 dark:text-stone-50">
-                Rosario Galioto
-            </h1>
+            <h1 class="profile-name">Rosario Galioto</h1>
             
-            <div class="mt-2 inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-forest-100/90 dark:bg-forest-900/90 border border-forest-200 dark:border-forest-700/70 text-forest-800 dark:text-forest-200 text-xs sm:text-sm font-semibold tracking-wide">
+            <div class="role-badge">
                 <span>Guida Ambientale Escursionistica</span>
-                <span class="text-forest-400">•</span>
+                <span class="role-dot">•</span>
                 <span>Socio LAGAP n.1143</span>
             </div>
 
-            <!-- Breve Bio -->
-            <p class="mt-4 max-w-md text-sm sm:text-base leading-relaxed text-stone-600 dark:text-stone-300">
+            <p class="bio-text">
                 Ciao! Sono Saro e ti accompagno sui sentieri della Sicilia, tra natura, tutela ambientale e storie della cultura locale. Ci vediamo alla prossima uscita!
             </p>
         </section>
 
         <!-- Lista Card Social & Link (Stile Linktree) -->
-        <section class="w-full space-y-3.5" aria-label="Collegamenti e Social">
+        <section class="links-section" aria-label="Collegamenti e Social">
 
             <!-- 1. Card Principale in Evidenza: Fiato Corto -->
-            <a href="https://www.fiatocortoadventures.com/" target="_blank" rel="noopener noreferrer" 
-               class="group relative flex items-center justify-between w-full p-4 rounded-2xl bg-forest-700 hover:bg-forest-800 dark:bg-forest-600 dark:hover:bg-forest-500 text-white shadow-md hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200">
-                <div class="flex items-center gap-3.5">
-                    <div class="w-12 h-12 rounded-xl bg-white p-1.5 flex items-center justify-center shrink-0 shadow-sm">
+            <a href="https://www.fiatocortoadventures.com/" target="_blank" rel="noopener noreferrer" class="link-card link-card--primary">
+                <div class="card-left">
+                    <div class="primary-logo-box">
                         <img 
                             src="logo_fiato_corto.png" 
                             alt="Logo Fiato Corto Adventures" 
-                            onerror="this.onerror=null; this.src='https://placehold.co/72x72/ffffff/22332a?text=FC';"
-                            class="w-9 h-9 object-contain"
+                            onerror="handleLogoFallback(this)"
+                            class="primary-logo-img"
                         >
                     </div>
-                    <div class="text-left">
-                        <div class="font-display font-bold text-base leading-snug">Fiato Corto: Prossime Escursioni</div>
-                        <div class="text-xs text-forest-100">Scopri i prossimi trekking in programma con Fiato Corto</div>
+                    <div class="card-text-wrap">
+                        <div class="primary-title">Fiato Corto: Prossime Escursioni</div>
+                        <div class="primary-subtitle">Scopri i prossimi trekking in programma con Fiato Corto</div>
                     </div>
                 </div>
-                <svg class="w-5 h-5 text-forest-200 group-hover:translate-x-1 transition-transform shrink-0 ml-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <svg class="chevron-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
                 </svg>
             </a>
 
             <!-- 2. Card Instagram -->
-            <a href="https://www.instagram.com/sariddogram/" target="_blank" rel="noopener noreferrer" 
-               class="group flex items-center justify-between w-full p-3.5 rounded-2xl bg-white/90 dark:bg-forest-900/75 backdrop-blur-sm border border-stone-200/90 dark:border-forest-800 hover:border-forest-400 dark:hover:border-forest-600 shadow-sm hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200">
-                <div class="flex items-center gap-3.5">
-                    <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-amber-500 via-pink-500 to-purple-600 text-white flex items-center justify-center shrink-0 shadow-sm">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <a href="https://www.instagram.com/sariddogram/" target="_blank" rel="noopener noreferrer" class="link-card link-card--standard">
+                <div class="card-left">
+                    <div class="social-icon-box social-icon-box--ig">
+                        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                             <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
                             <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/>
                             <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
                         </svg>
                     </div>
-                    <div class="text-left">
-                        <div class="font-display font-bold text-stone-900 dark:text-stone-100 text-sm sm:text-base">Instagram</div>
-                        <div class="text-xs text-stone-500 dark:text-stone-400">@sariddogram</div>
+                    <div class="card-text-wrap">
+                        <div class="card-title">Instagram</div>
+                        <div class="card-subtitle">@sariddogram</div>
                     </div>
                 </div>
-                <svg class="w-5 h-5 text-stone-400 group-hover:text-forest-600 dark:group-hover:text-forest-300 group-hover:translate-x-1 transition-all" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <svg class="chevron-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
                 </svg>
             </a>
 
             <!-- 3. Card YouTube -->
-            <a href="https://www.youtube.com/@tirannosario" target="_blank" rel="noopener noreferrer" 
-               class="group flex items-center justify-between w-full p-3.5 rounded-2xl bg-white/90 dark:bg-forest-900/75 backdrop-blur-sm border border-stone-200/90 dark:border-forest-800 hover:border-forest-400 dark:hover:border-forest-600 shadow-sm hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200">
-                <div class="flex items-center gap-3.5">
-                    <div class="w-11 h-11 rounded-xl bg-red-600 text-white flex items-center justify-center shrink-0 shadow-sm">
-                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <a href="https://www.youtube.com/@tirannosario" target="_blank" rel="noopener noreferrer" class="link-card link-card--standard">
+                <div class="card-left">
+                    <div class="social-icon-box social-icon-box--yt">
+                        <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                             <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
                         </svg>
                     </div>
-                    <div class="text-left">
-                        <div class="font-display font-bold text-stone-900 dark:text-stone-100 text-sm sm:text-base">YouTube</div>
-                        <div class="text-xs text-stone-500 dark:text-stone-400">@tirannosario</div>
+                    <div class="card-text-wrap">
+                        <div class="card-title">YouTube</div>
+                        <div class="card-subtitle">@tirannosario</div>
                     </div>
                 </div>
-                <svg class="w-5 h-5 text-stone-400 group-hover:text-forest-600 dark:group-hover:text-forest-300 group-hover:translate-x-1 transition-all" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <svg class="chevron-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
                 </svg>
             </a>
 
             <!-- Griglia a 2 colonne per Contatti Diretti (4. WhatsApp & 5. Email) -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
+            <div class="contact-grid">
                 <!-- 4. WhatsApp -->
-                <a href="https://wa.me/393343882212" target="_blank" rel="noopener noreferrer" 
-                   class="group flex items-center justify-between p-3.5 rounded-2xl bg-white/90 dark:bg-forest-900/75 backdrop-blur-sm border border-stone-200/90 dark:border-forest-800 hover:border-emerald-500 shadow-sm hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200">
-                    <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0">
-                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                <a href="https://wa.me/393343882212" target="_blank" rel="noopener noreferrer" class="link-card link-card--standard link-card--wa">
+                    <div class="card-left">
+                        <div class="social-icon-box social-icon-box--wa">
+                            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                 <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
                             </svg>
                         </div>
-                        <div class="text-left">
-                            <div class="font-display font-bold text-stone-900 dark:text-stone-100 text-sm">WhatsApp</div>
-                            <div class="text-[11px] text-stone-500 dark:text-stone-400">+39 334 388 2212</div>
+                        <div class="card-text-wrap">
+                            <div class="card-title">WhatsApp</div>
+                            <div class="card-subtitle">+39 334 388 2212</div>
                         </div>
                     </div>
-                    <svg class="w-4 h-4 text-stone-400 group-hover:text-emerald-600 group-hover:translate-x-0.5 transition-all" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <svg class="chevron-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
                     </svg>
                 </a>
 
                 <!-- 5. Email -->
-                <a href="mailto:glt.rosario@gmail.com" 
-                   class="group flex items-center justify-between p-3.5 rounded-2xl bg-white/90 dark:bg-forest-900/75 backdrop-blur-sm border border-stone-200/90 dark:border-forest-800 hover:border-amber-600 shadow-sm hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200">
-                    <div class="flex items-center gap-3 min-w-0">
-                        <div class="w-10 h-10 rounded-xl bg-amber-700 text-white flex items-center justify-center shrink-0">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <a href="mailto:glt.rosario@gmail.com" class="link-card link-card--standard link-card--mail">
+                    <div class="card-left">
+                        <div class="social-icon-box social-icon-box--mail">
+                            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
                             </svg>
                         </div>
-                        <div class="text-left min-w-0">
-                            <div class="font-display font-bold text-stone-900 dark:text-stone-100 text-sm">Email</div>
-                            <div class="text-[11px] text-stone-500 dark:text-stone-400 truncate">glt.rosario@gmail.com</div>
+                        <div class="card-text-wrap">
+                            <div class="card-title">Email</div>
+                            <div class="card-subtitle">glt.rosario@gmail.com</div>
                         </div>
                     </div>
-                    <svg class="w-4 h-4 text-stone-400 group-hover:text-amber-700 group-hover:translate-x-0.5 transition-all shrink-0 ml-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <svg class="chevron-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
                     </svg>
                 </a>
@@ -283,18 +821,18 @@
         </section>
     </main>
 
-    <!-- Footer con note legali GAE (Legge 4/2013) senza P.IVA -->
-    <footer class="w-full max-w-xl mx-auto px-4 py-6 text-center border-t border-stone-200/70 dark:border-forest-900">
-        <p class="text-xs font-medium text-stone-600 dark:text-stone-400">
+    <!-- Footer con note legali GAE (Legge 4/2013) -->
+    <footer class="container-wrap site-footer">
+        <p class="footer-copy">
             &copy; <span id="year"></span> Rosario Galioto — Guida Ambientale Escursionistica
         </p>
-        <p class="mt-1 text-[11px] text-stone-500 dark:text-stone-500">
+        <p class="footer-law">
             Professione esercitata ai sensi della Legge 14 gennaio 2013, n. 4
         </p>
     </footer>
 
     <!-- Notifica Toast per copia link -->
-    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 px-4 py-2 rounded-full bg-forest-900 dark:bg-stone-100 text-white dark:text-forest-950 text-xs font-semibold shadow-lg opacity-0 pointer-events-none transition-opacity duration-300">
+    <div id="toast" class="toast-notice" role="status" aria-live="polite">
         Link copiato negli appunti!
     </div>
 
@@ -302,15 +840,53 @@
         // Anno corrente dinamico nel footer
         document.getElementById('year').textContent = new Date().getFullYear();
 
-        // Gestione Tema Chiaro / Scuro con salvataggio in localStorage
+        // Inizializzazione tema (rispetta prefers-color-scheme o precedente scelta salvata)
         const htmlEl = document.documentElement;
-        if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-            htmlEl.classList.add('dark');
+        try {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                htmlEl.classList.add('dark');
+            }
+        } catch (e) {
+            if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                htmlEl.classList.add('dark');
+            }
         }
 
+        // Toggle Tema Chiaro / Scuro con salvataggio in localStorage al click
         function toggleTheme() {
             htmlEl.classList.toggle('dark');
-            localStorage.setItem('theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+            try {
+                localStorage.setItem('theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+            } catch (e) {
+                // Ignora eventuale blocco storage
+            }
+        }
+
+        // Fallback 100% locale per foto profilo (prova me.jpg locale, poi monogramma SVG/HTML interno)
+        function handleAvatarFallback(imgEl) {
+            if (!imgEl.dataset.triedJpg) {
+                imgEl.dataset.triedJpg = 'true';
+                imgEl.src = 'me.jpg';
+                return;
+            }
+            const fallback = document.createElement('div');
+            fallback.className = 'avatar-fallback';
+            fallback.setAttribute('aria-label', 'Rosario Galioto');
+            fallback.textContent = 'RG';
+            imgEl.replaceWith(fallback);
+        }
+
+        // Fallback 100% locale SVG inline per logo Fiato Corto
+        function handleLogoFallback(imgEl) {
+            const svgNS = 'http://www.w3.org/2000/svg';
+            const svg = document.createElementNS(svgNS, 'svg');
+            svg.setAttribute('viewBox', '0 0 36 36');
+            svg.setAttribute('width', '36');
+            svg.setAttribute('height', '36');
+            svg.setAttribute('aria-hidden', 'true');
+            svg.innerHTML = '<path d="M3 28 L13 11 L19 20 L24 14 L33 28 Z" fill="#22332a"/><path d="M13 11 L16 16 L13 15 L10 16 Z" fill="#f5f4f0"/>';
+            imgEl.replaceWith(svg);
         }
 
         // Copia URL pagina negli appunti (compatibile con tutti i browser e iFrame)
@@ -323,9 +899,9 @@
             document.body.removeChild(tempInput);
 
             const toast = document.getElementById('toast');
-            toast.classList.remove('opacity-0');
+            toast.classList.add('is-visible');
             setTimeout(() => {
-                toast.classList.add('opacity-0');
+                toast.classList.remove('is-visible');
             }, 2200);
         }
 
@@ -336,32 +912,29 @@
         // di livello tramite algoritmo Marching Squares con interpolazione lineare.
         // =========================================================================
         (function renderIGMTopography() {
-            const svg = document.getElementById('igm-topo-svg');
+            const svg = document.getElementById('topo-canvas');
             if (!svg) return;
 
             const W = 1440;
             const H = 1200;
-            const STEP = 10; // Passo griglia (144 x 120 celle) per curve morbide e veloci
+            const STEP = 10;
             const cols = Math.floor(W / STEP) + 1;
             const rows = Math.floor(H / STEP) + 1;
 
-            // Modello digitale di elevazione (DEM sintetico delle montagne siciliane)
             function elevation(x, y) {
                 // 1. Massiccio Principale (quadrante Nord-Ovest, quota max ~1980m)
                 const dx1 = (x - 360) / 340;
                 const dy1 = (y - 310) / 285;
-                // Rotazione asse crinale principalen (NW -> SE)
                 const u1 = dx1 * 0.84 + dy1 * 0.54;
                 const v1 = -dx1 * 0.54 + dy1 * 0.84;
                 const r1 = Math.sqrt(u1 * u1 * 0.72 + v1 * v1 * 1.28);
                 let h1 = 1120 * Math.exp(-r1 * r1 * 1.35);
 
-                // Speroni rocciosi e impluvi/valloni a V sul massiccio principale
                 const ang1 = Math.atan2(v1, u1);
                 const ridges1 =
                     0.13 * Math.cos(3 * ang1 - 0.5) +
                     0.08 * Math.sin(5 * ang1 + 1.1) -
-                    0.09 * Math.pow(Math.abs(Math.sin(2.5 * ang1 + 0.35)), 0.65); // incisioni a V degli impluvi
+                    0.09 * Math.pow(Math.abs(Math.sin(2.5 * ang1 + 0.35)), 0.65);
                 h1 *= (1 + ridges1 * Math.min(1.4, r1 * 1.45));
 
                 // 2. Massiccio Secondario (quadrante Sud-Est, quota ~1640m)
@@ -384,20 +957,18 @@
                 const sv = -sx * 0.58 + sy * 0.81;
                 const saddle = 310 * Math.exp(-(su * su * 0.9 + sv * sv * 3.2));
 
-                // 4. Contrafforti laterali (Nord-Est e Sud-Ovest) per riempire armoniosamente la tavola
+                // 4. Contrafforti laterali (Nord-Est e Sud-Ovest)
                 const r3 = Math.hypot((x - 1260) / 280, (y - 190) / 250);
                 const h3 = 440 * Math.exp(-r3 * r3 * 1.5);
 
                 const r4 = Math.hypot((x - 180) / 270, (y - 980) / 260);
                 const h4 = 410 * Math.exp(-r4 * r4 * 1.5);
 
-                // Micro-ondulazione naturale del terreno carsico/vulcanico
                 const micro = 12 * Math.sin(x * 0.014 + y * 0.009) * Math.cos(y * 0.015 - x * 0.008);
 
                 return 720 + h1 + h2 + saddle + h3 + h4 + micro;
             }
 
-            // Campionamento griglia altimetrica
             const grid = new Float32Array(cols * rows);
             let minZ = Infinity;
             let maxZ = -Infinity;
@@ -411,7 +982,6 @@
                 }
             }
 
-            // Estrazione segmenti isoipsa con Marching Squares
             function traceLevel(level) {
                 const segments = [];
                 for (let j = 0; j < rows - 1; j++) {
@@ -457,7 +1027,6 @@
                     }
                 }
 
-                // Concatena i segmenti adiacenti in polilinee continue per un rendering SVG nitido e leggero
                 const key = (pt) => `${Math.round(pt[0] * 10)},${Math.round(pt[1] * 10)}`;
                 const adj = new Map();
                 segments.forEach((seg, sIdx) => {
@@ -477,7 +1046,6 @@
                     used[s] = 1;
                     const chain = [segments[s][0], segments[s][1]];
 
-                    // Estendi in avanti
                     let extended = true;
                     while (extended) {
                         extended = false;
@@ -494,7 +1062,6 @@
                         }
                     }
 
-                    // Estendi all'indietro
                     extended = true;
                     while (extended) {
                         extended = false;
@@ -521,7 +1088,6 @@
                 return pathData;
             }
 
-            // Equidistanza standard IGM 1:25.000 = 25m (direttrici ogni 125m = ogni 5 isoipse)
             const INTERVAL = 25;
             const startLevel = Math.ceil(minZ / INTERVAL) * INTERVAL;
             let indexPaths = '';
@@ -537,14 +1103,12 @@
                 }
             }
 
-            // Isoipse ausiliarie (equidistanza 12.5m) nella zona della sella/valico centrale
             const auxLevels = [1037.5, 1062.5, 1087.5];
             let auxPaths = '';
             auxLevels.forEach((z) => {
                 auxPaths += traceLevel(z);
             });
 
-            // Reticolo chilometrico UTM discreto (+ agli incroci)
             let utmCrosses = '';
             for (let gx = 240; gx <= 1200; gx += 320) {
                 for (let gy = 200; gy <= 1000; gy += 320) {
@@ -552,7 +1116,6 @@
                 }
             }
 
-            // Costruzione layer SVG cartografici
             svg.innerHTML = `
                 <defs>
                     <clipPath id="saddle-clip">
@@ -560,7 +1123,7 @@
                     </clipPath>
                 </defs>
 
-                <!-- 1. Reticolo UTM appena accennato -->
+                <!-- 1. Reticolo UTM -->
                 <path d="${utmCrosses}" fill="none" stroke="var(--topo-stroke-sub)" stroke-width="0.9" stroke-opacity="0.18" />
 
                 <!-- 2. Linee di impluvio / ruscellamento stagionale (valloni a V) -->
@@ -587,23 +1150,23 @@
                 <g transform="translate(360, 310)" style="opacity: 0.34;">
                     <polygon points="0,-7 6.5,5 -6.5,5" fill="none" stroke="var(--topo-stroke-main)" stroke-width="1.3" />
                     <circle cx="0" cy="1" r="1.2" fill="var(--topo-stroke-main)" />
-                    <text x="11" y="4" font-family="Inter, sans-serif" font-size="10" font-weight="600" letter-spacing="0.04em" fill="var(--topo-stroke-main)">1.979 m</text>
+                    <text x="11" y="4" font-size="10" font-weight="600" letter-spacing="0.04em" fill="var(--topo-stroke-main)">1.979 m</text>
                 </g>
 
                 <!-- 8. Quota di Valico / Portella sulla sella -->
                 <g transform="translate(732, 582)" style="opacity: 0.28;">
                     <path d="M -5 -3 L -2 0 L -5 3 M 5 -3 L 2 0 L 5 3" fill="none" stroke="var(--topo-stroke-main)" stroke-width="1.1" />
-                    <text x="9" y="3" font-family="Inter, sans-serif" font-size="9" font-style="italic" fill="var(--topo-stroke-main)">P.lla 1.345</text>
+                    <text x="9" y="3" font-size="9" font-style="italic" fill="var(--topo-stroke-main)">P.lla 1.345</text>
                 </g>
 
                 <!-- 9. Punto Quotato Cima Secondaria -->
                 <g transform="translate(1090, 840)" style="opacity: 0.30;">
                     <circle cx="0" cy="0" r="2.2" fill="none" stroke="var(--topo-stroke-main)" stroke-width="1.2" />
-                    <text x="8" y="3" font-family="Inter, sans-serif" font-size="9.5" font-weight="600" fill="var(--topo-stroke-main)">1.642 m</text>
+                    <text x="8" y="3" font-size="9.5" font-weight="600" fill="var(--topo-stroke-main)">1.642 m</text>
                 </g>
             `;
 
-            // Discreto effetto parallasse allo scroll della pagina
+            // Discreto effetto parallasse allo scroll
             const backdrop = document.getElementById('topo-backdrop');
             let ticking = false;
             window.addEventListener('scroll', () => {
